@@ -7,8 +7,8 @@ and rebuilt without opening Blender by hand.
   `.gltf` plus a `.bin`):
   - `cars.gltf`: the 4 car shapes (race car, monster truck, jungle jeep, spiky dino car).
     Body colour is set by the game at runtime.
-  - `dinos.gltf`: the dinosaurs (long-neck, T-rex variants including the scary runner
-    `trexScary`, stegosaurus, pterodactyl).
+  - `dinos.gltf`: the dinosaurs (`longneck`, `trex`, the scary runner `trexScary`, `trike`,
+    `stego`, `ptero`).
 - `blender-embed.py` inlines the `.bin` buffer into the glTF as base64 and writes one file.
 
 Coordinates in the script are written in the game's space (x right, y up, z forward); the `B()`

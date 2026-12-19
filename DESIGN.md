@@ -44,7 +44,7 @@ a big hill over the water, down, loop-the-loop, "put our glasses on, fire", and 
 What we agreed that means:
 
 - A very long jungle/volcano track beside a river, with friendly dinosaurs around it
-  (long-necks, a stegosaurus, pterodactyls) and a T-rex running beside the road who keeps pace
+  (long-necks, a triceratops, a stegosaurus, pterodactyls) and a T-rex running beside the road who keeps pace
   and roars. The T-rex is the "scary" one (yellow slit eyes, lots of teeth) but still fun.
 - **Hill jump over the river**, then down into a **loop-the-loop**.
 - **"Put our glasses on, fire":** the *car itself* puts on sunglasses, then catches fire for a
