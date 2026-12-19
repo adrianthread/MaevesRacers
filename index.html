@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race tracks</title>
+<meta name="claude:search" content="A racing game for young children with a track menu. Pick the Desert river race, with pyramids, a bridge over the river and a ring of fire jump, or the Dino river race, with dinosaurs, a big hill jump, a loop-the-loop, sunglasses and a stone tablet smash. Each race is a 3D third-person car game with a big Go button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b1a00}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 120%,#ffb21f 0,#ff7a1f 45%,#e84a1f 100%);color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px);padding:16px;overflow-y:auto}
+h1{margin:0;font-size:clamp(44px,8vw,84px);line-height:1;color:#fff;text-shadow:0 5px 0 #a3260a,0 12px 28px rgba(0,0,0,.25);text-align:center}
+.tracks{display:flex;gap:clamp(14px,3vw,32px);flex-wrap:wrap;justify-content:center;width:100%;max-width:1100px}
+.tracks button{flex:1 1 300px;max-width:500px;padding:0;border:6px solid #fff;border-radius:28px;overflow:hidden;cursor:pointer;background:#fff;box-shadow:0 10px 0 rgba(120,30,0,.45);text-align:left;font:inherit;color:inherit;transition:transform .15s}
+.tracks button:hover{transform:translateY(-4px) rotate(-.5deg)}
+.tracks button:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(120,30,0,.45)}
+.tracks button:focus-visible{outline:5px solid #2d8fe0;outline-offset:4px}
+.tracks img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.tracks span{display:block;padding:10px 18px 14px}
+.tracks b{display:block;font-size:clamp(26px,3.6vw,36px);line-height:1.05}
+.tracks small{font-size:17px;font-weight:600;color:#6b4a2a}
+#desert b{color:#c2410c}#dino b{color:#2e6b1a}
+#play{position:fixed;inset:0;border:0;width:100%;height:100%;display:none;background:#000}
+#play.on{display:block}
+@media(prefers-reduced-motion:reduce){.tracks button{transition:none}}
+</style>
+</head>
+<body>
+<main id="menu">
+  <h1>Pick a track</h1>
+  <div class="tracks">
+    <button id="desert" data-src="desert.html"><img src="desert.jpg" alt="A road over a bridge across a blue river, with yellow pyramids and palm trees"><span><b>Desert river race</b><small>Pyramids, a big bridge and a ring of fire</small></span></button>
+    <button id="dino" data-src="dino.html"><img src="dino.jpg" alt="A blue car driving round a red and yellow loop-the-loop beside a jungle river"><span><b>Dino river race</b><small>Dinosaurs, a loop-the-loop and a stone tablet smash</small></span></button>
+  </div>
+</main>
+<iframe id="play" title="Race" allow="autoplay; fullscreen"></iframe>
+<script>
+{
+const menu=document.getElementById('menu'),play=document.getElementById('play');
+let current='';
+function open(src){current=src;play.src=src;play.classList.add('on');menu.hidden=true;play.focus();location.hash=src.replace('.html','')}
+function home(){current='';play.classList.remove('on');play.src='about:blank';menu.hidden=false;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+document.querySelectorAll('.tracks button').forEach(b=>b.addEventListener('click',()=>open(b.dataset.src)));
+addEventListener('message',e=>{if(e.source===play.contentWindow&&e.data&&e.data.race==='home')home()});
+const start=()=>{const h=location.hash.slice(1);if(h==='desert'||h==='dino')open(h+'.html')};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h&&current)home();else if((h==='desert'||h==='dino')&&current!==h+'.html')open(h+'.html')});
+start();
+}
+</script>
+</body>
+</html>

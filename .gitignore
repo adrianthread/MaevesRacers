@@ -1,0 +1,5 @@
+out/
+*.gltf
+*.bin
+__pycache__/
+.DS_Store
