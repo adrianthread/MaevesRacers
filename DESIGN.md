@@ -22,7 +22,7 @@ she asked for so anyone working on the game keeps her vision intact.
 - **Big, bright and readable.** Big buttons, chunky rounded font, bright colours, works with a
   touch screen.
 
-## Track 1: Desert river race (`desert.html`)
+## Track 1: Nile Adventure (`nile.html`)
 
 Designed 2026-12-14.
 
@@ -35,7 +35,7 @@ Designed 2026-12-14.
   ramp that jumps a second river branch through a ring of fire, a kicker ramp, small bubble hops,
   and "Wow!" text on big jumps.
 
-## Track 2: Dino river race (`dino.html`)
+## Track 2: Dino Lagoon (`lagoon.html`)
 
 Designed 2026-12-16. In Maeve's words, roughly: a dinosaur track along a river, very long; pick
 your car colour and shape; people at the end in a "big black circle"; "boom through a tablet";
@@ -60,3 +60,9 @@ What we agreed that means:
 
 New tracks should follow the same pattern: a place Maeve picks, a long road with stunts, a
 special power-up moment, and a big themed finish. Ask Maeve and Adrian first (see AGENTS.md).
+
+## Stadium upgrades and Saturn Speedway
+
+Maeve's win gets a personalised scoreboard, fanfare, waving crowd, confetti cannons and extra fireworks on all three tracks.
+
+The space race uses a new lunar course under a ringed planet with floating rocks, saucers, rockets, a comet boost and a plasma-ring jump. Astronauts cheer in the stadium. These space details are the first playable interpretation of the space theme.

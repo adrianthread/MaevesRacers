@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Race tracks</title>
-<meta name="claude:search" content="A racing game for young children with a track menu. Pick the Desert river race, with pyramids, a bridge over the river and a ring of fire jump, or the Dino river race, with dinosaurs, a big hill jump, a loop-the-loop, sunglasses and a stone tablet smash. Each race is a 3D third-person car game with a big Go button.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -23,21 +23,36 @@ h1{margin:0;font-size:clamp(44px,8vw,84px);line-height:1;color:#fff;text-shadow:
 .tracks span{display:block;padding:10px 18px 14px}
 .tracks b{display:block;font-size:clamp(26px,3.6vw,36px);line-height:1.05}
 .tracks small{font-size:17px;font-weight:600;color:#6b4a2a}
-#desert b{color:#c2410c}#dino b{color:#2e6b1a}
 #play{position:fixed;inset:0;border:0;width:100%;height:100%;display:none;background:#000}
 #play.on{display:block}
 @media(prefers-reduced-motion:reduce){.tracks button{transition:none}}
+#lagoon b{color:#007466}
+main{justify-content:safe center}
+.tracks{flex:none;align-items:stretch}
+.tracks button{display:flex;flex-direction:column}
+.tracks img{width:100%}
+@media(max-width:980px){.tracks button{flex:1 1 230px}.tracks b{font-size:24px}}
+@media(max-width:780px){.tracks{flex-direction:column;align-items:center}.tracks button{width:100%;flex:auto;flex-direction:row;align-items:center;border-radius:20px}.tracks img{width:35%;align-self:stretch;object-fit:cover}.tracks span{padding:8px}.tracks small{font-size:14px;line-height:1.1;display:block}}
+#nile b{color:#006985}
+@media(min-width:781px){.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:min(940px,114vh);gap:18px}.tracks img{height:clamp(90px,23vh,260px)}.tracks span{padding:6px 14px 10px}.tracks b{font-size:clamp(22px,3vh,32px)}.tracks small{font-size:15px}}
+#space b{color:#6428ad}
+@media(min-width:781px){main{gap:14px}h1{font-size:clamp(38px,7vh,70px)}.tracks{max-width:1100px;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tracks button{max-width:none}.tracks img{height:clamp(145px,30vh,245px)}.tracks b{font-size:clamp(19px,2.9vh,31px)}.tracks span{padding:7px 10px 11px}.tracks small{display:block;line-height:1.15}}
+#padHint{flex:none;font-size:clamp(13px,2vh,18px);font-weight:700;color:white;padding:5px 14px;background:#852c17;border-radius:30px;text-align:center}
+.tracks button.pad-selected{outline:5px solid #163e90;box-shadow:0 0 0 9px #8afcff}
+@media(min-width:781px) and (max-height:600px){.tracks img{height:17vh}main{gap:10px}}
 </style>
 </head>
 <body>
 <main id="menu">
   <h1>Pick a track</h1>
   <div class="tracks">
-    <button id="desert" data-src="desert.html"><img src="desert.jpg" alt="A road over a bridge across a blue river, with yellow pyramids and palm trees"><span><b>Desert river race</b><small>Pyramids, a big bridge and a ring of fire</small></span></button>
-    <button id="dino" data-src="dino.html"><img src="dino.jpg" alt="A blue car driving round a red and yellow loop-the-loop beside a jungle river"><span><b>Dino river race</b><small>Dinosaurs, a loop-the-loop and a stone tablet smash</small></span></button>
+    <button id="space" data-src="space.html"><img src="space.jpg" alt="Neon road under a huge ringed planet"><span><b>Saturn Speedway</b><small>Comet boost, moon jumps and an astronaut stadium</small></span></button>
+    <button id="nile" data-src="nile.html"><img src="nile.jpg" alt="Painted sun gates over a road through the desert"><span><b>Nile Adventure</b><small>Camels, colourful villages and boats on the Nile</small></span></button>
+    <button id="lagoon" data-src="lagoon.html"><img src="lagoon.jpg" alt="Dinosaur race through tropical greenery"><span><b>Dino Lagoon</b><small>Friendly dinosaurs, a loop and a tablet smash</small></span></button>
   </div>
+  <div id="padHint" role="status">Press a controller button to connect</div>
 </main>
-<iframe id="play" title="Race" allow="autoplay; fullscreen"></iframe>
+<iframe id="play" title="Race" allow="autoplay; fullscreen; gamepad"></iframe>
 <script>
 {
 const menu=document.getElementById('menu'),play=document.getElementById('play');
@@ -46,8 +61,73 @@ function open(src){current=src;play.src=src;play.classList.add('on');menu.hidden
 function home(){current='';play.classList.remove('on');play.src='about:blank';menu.hidden=false;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 document.querySelectorAll('.tracks button').forEach(b=>b.addEventListener('click',()=>open(b.dataset.src)));
 addEventListener('message',e=>{if(e.source===play.contentWindow&&e.data&&e.data.race==='home')home()});
-const start=()=>{const h=location.hash.slice(1);if(h==='desert'||h==='dino')open(h+'.html')};
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h&&current)home();else if((h==='desert'||h==='dino')&&current!==h+'.html')open(h+'.html')});
+const start=()=>{const h=location.hash.slice(1);if(h==='space'||h==='nile'||h==='lagoon')open(h+'.html')};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h&&current)home();else if((h==='space'||h==='nile'||h==='lagoon')&&current!==h+'.html')open(h+'.html')});
+// Standard Gamepad layout, including a USB DualSense in Chromium.
+function pollPad(deliver){
+  let previous=[],lastId='',lastTime=0,stickX=0,stickY=0;
+  function clear(){
+    if(lastId)deliver(null);
+    lastId='';previous=[];stickX=stickY=0;
+  }
+  function direction(v,old){
+    return Math.abs(v)>.55?Math.sign(v):Math.abs(v)<.28?0:old;
+  }
+  function tick(now){
+    requestAnimationFrame(tick);
+    if(document.hidden||!document.hasFocus()){clear();return}
+    let pads;
+    try{pads=Array.from(navigator.getGamepads?.()||[]).filter(p=>p&&p.connected&&p.mapping==='standard')}
+    catch{clear();return}
+    const pad=pads.find(p=>/dualsense|054c|wireless controller/i.test(p.id))||pads[0];
+    if(!pad){clear();return}
+    const id=pad.index+'-'+pad.id;
+    const b=pad.buttons.map(v=>v.pressed||v.value>.4);
+    stickX=direction(pad.axes[0],stickX);stickY=direction(pad.axes[1],stickY);
+    b[14]||=stickX<0;b[15]||=stickX>0;b[12]||=stickY<0;b[13]||=stickY>0;
+    // Don't activate a menu by plugging in with a button held.
+    const hit=b.map((v,i)=>v&&id===lastId&&!previous[i]);
+    const axis=v=>Math.abs(v)>.18?Math.sign(v)*(Math.abs(v)-.18)/.82:0;
+    const data={hit,dx:+!!hit[15]- +!!hit[14],dy:+!!hit[13]- +!!hit[12],
+      drive:!!b[0]||!!b[7]||pad.buttons[7]?.value>.12,
+      x:axis(pad.axes[2]),y:axis(pad.axes[3]),dt:Math.min(.08,(now-lastTime)*.001)};
+    previous=b;lastId=id;lastTime=now;deliver(data);
+  }
+  addEventListener('gamepaddisconnected',clear);
+  addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+  requestAnimationFrame(tick);
+}
+
+const padHint=document.getElementById('padHint');
+let chosen=document.getElementById('space'),padOnline=false;
+function markTrack(button){
+  chosen.classList.remove('pad-selected');chosen=button;
+  chosen.classList.add('pad-selected');
+  chosen.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+pollPad(data=>{
+  if(!!data!==padOnline){
+    padOnline=!!data;
+    padHint.textContent=data?'Controller connected   ·   D-pad to choose   ·   ✕ to open':'Press a controller button to connect';
+    chosen.classList.toggle('pad-selected',padOnline);
+  }
+  if(current){play.contentWindow.postMessage({race:'controller',data},'*');return}
+  if(!data)return;
+  const {dx,dy,hit}=data;
+  if(dx||dy){
+    const origin=chosen.getBoundingClientRect();
+    const cards=[...document.querySelectorAll('.tracks button')];
+    const options=cards.map(el=>{
+      const rect=el.getBoundingClientRect();
+      const x=rect.left-origin.left,y=rect.top-origin.top;
+      const forward=dx?x*dx:y*dy,cross=Math.abs(dx?y:x);
+      return {el,forward,score:forward+cross*1.6};
+    }).filter(o=>o.forward>2).sort((a,b)=>a.score-b.score);
+    if(options.length)markTrack(options[0].el);
+  }
+  if(hit[0]||hit[9])chosen.click();
+});
+
 start();
 }
 </script>
